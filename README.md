@@ -1,8 +1,8 @@
 # Crest Website
 
-The official landing page and web portal for [**Crest-Editor**](https://github.com/Crest-Editor-Dev/Crest-Editor) — a high-performance Android code editor built for mobile developers.
+The official landing page and web portal for [**Crest-IDE**](https://github.com/Crest-IDE/Crest-IDE) — a high-performance Android code editor built for mobile developers.
 
- **Live Website:** [crest-editor-dev.github.io](https://crest-editor-dev.github.io/)
+ **Live Website:** [crest-ide.github.io](https://crest-ide.github.io/)
 
 ---
 
@@ -31,8 +31,8 @@ A fast, minimalist landing page inspired by Zed's dark developer aesthetic.
 
 ```bash
 # Clone the repository
-git clone https://github.com/Crest-Editor-Dev/Crest-Editor-Dev.github.io.git
-cd Crest-Editor-Dev.github.io
+git clone https://github.com/Crest-ide/Crest-ide.github.io.git
+cd Crest-ide.github.io
 
 # Install dependencies
 npm install
