@@ -22,21 +22,21 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
         {/* Release Pill Badge */}
         <a
-          href="https://github.com/Crest-Editor-Dev/Crest-Editor"
+          href="https://github.com/Crest-IDE/Crest-IDE"
           target="_blank"
           rel="noreferrer"
           className="group inline-flex items-center gap-2 px-3 py-1 rounded-full border border-panel-border bg-panel/70 hover:border-brand-cyan/40 hover:bg-panel transition mb-8 backdrop-blur-sm"
         >
           <span className="flex h-2 w-2 rounded-full bg-brand-cyan"></span>
           <span className="text-xs font-mono text-slate-300">
-            Crest-Editor v0.1-alpha is now live
+            Crest IDE v0.1-alpha is now live
           </span>
           <ArrowRight className="w-3 h-3 text-slate-500 group-hover:text-brand-cyan transition-transform group-hover:translate-x-0.5" />
         </a>
 
         {/* Hero Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl leading-[1.08]">
-          The desktop-grade editor,{' '}
+          The desktop-grade IDE,{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-sky-300 to-indigo-400">
             engineered for Android.
           </span>
@@ -62,7 +62,7 @@ export default function Hero() {
           </a>
 
           <a
-            href="https://github.com/Crest-Editor-Dev/Crest-Editor"
+            href="https://github.com/Crest-IDE/Crest-IDE"
             target="_blank"
             rel="noreferrer"
             className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-panel-border bg-panel/60 hover:bg-panel hover:border-slate-600 text-slate-200 font-medium text-sm transition active:scale-95"

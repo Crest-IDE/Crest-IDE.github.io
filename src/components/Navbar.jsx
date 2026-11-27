@@ -11,7 +11,7 @@ export default function Navbar() {
           <a href="#" className="flex items-center gap-2.5 group">
             <CrestLogo className="w-8 h-8" withGlow={true} />
             <span className="font-bold tracking-tight text-base text-white group-hover:text-slate-100 transition">
-              Crest<span className="text-brand-cyan">.</span>
+              Crest IDE<span className="text-brand-cyan">.</span>
             </span>
           </a>
 
@@ -32,7 +32,7 @@ export default function Navbar() {
         {/* Right CTA / GitHub */}
         <div className="flex items-center gap-3">
           <a
-            href="https://github.com/Crest-Editor-Dev"
+            href="https://github.com/Crest-IDE/Crest-IDE"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-2.5 py-1.5 rounded-md hover:bg-panel border border-transparent hover:border-panel-border transition-all"
