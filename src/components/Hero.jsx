@@ -45,7 +45,7 @@ export default function Hero() {
         {/* Subtitle */}
         <p className="mt-6 text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl font-normal leading-relaxed">
           High-performance mobile development without compromises. Powered by{' '}
-          <span className="text-slate-200 font-medium">Monaco</span>, native{' '}
+          <span className="text-slate-200 font-medium">Mythic-Editor</span>, native{' '}
           <span className="text-slate-200 font-medium">Jetpack Compose</span>, and a built-in{' '}
           <span className="text-slate-200 font-medium">PRoot Linux sandbox</span>.
         </p>
@@ -65,7 +65,7 @@ export default function Hero() {
             href="https://github.com/Crest-IDE/Crest-IDE"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-panel-border bg-panel/60 hover:bg-panel hover:border-slate-600 text-slate-200 font-medium text-sm transition active:scale-95"
+            className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-panel-border bg-panel/60 hover:bg-panel hover:border-slate-600 text-slate-200 font-medium text-sm transition"
           >
             <Github className="w-4 h-4" />
             <span>Star on GitHub</span>
@@ -76,7 +76,7 @@ export default function Hero() {
         <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-mono">
           <div className="flex items-center gap-2">
             <Zap className="w-3.5 h-3.5 text-brand-cyan" />
-            <span>Monaco Editor</span>
+            <span>Mythic-Editor</span>
           </div>
           <div className="flex items-center gap-2">
             <Cpu className="w-3.5 h-3.5 text-indigo-400" />
@@ -88,7 +88,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Mock Window Preview (Zed Aesthetic) */}
+        {/* Mock Window Preview */}
         <div className="mt-12 w-full max-w-5xl rounded-xl border border-panel-border/80 bg-panel/90 shadow-2xl shadow-black/80 overflow-hidden text-left">
           {/* Window Title Bar */}
           <div className="px-4 py-2.5 bg-canvas/60 border-b border-panel-border/60 flex items-center justify-between text-xs">
@@ -120,7 +120,7 @@ export default function Hero() {
                   <span className="text-purple-400">package</span> com.crest.editor.core{'\n'}
                   {'\n'}
                   <span className="text-purple-400">class</span> <span className="text-yellow-300">CrestEngine</span>(context: Context) : <span className="text-emerald-300">MobileIDE</span> {'{'}{'\n'}
-                  {'    '}<span className="text-purple-400">val</span> monaco = <span className="text-blue-400">MonacoBridge</span>(touchOptimized = <span className="text-rose-400">true</span>){'\n'}
+                  {'    '}<span className="text-purple-400">val</span> mythic = <span className="text-blue-400">MythicEditorBridge</span>(touchOptimized = <span className="text-rose-400">true</span>) {'\n'}
                   {'    '}<span className="text-purple-400">val</span> linuxRootfs = <span className="text-blue-400">PRootEnvironment</span>.initialize(){'\n'}
                   {'\n'}
                   {'    '}<span className="text-purple-400">fun</span> <span className="text-blue-400">launchTerminalSession</span>(): <span className="text-emerald-300">TerminalFlow</span> {'{'}{'\n'}
@@ -143,7 +143,7 @@ export default function Hero() {
             </div>
             <div className="flex items-center gap-4 text-slate-400">
               <span>Ln 9, Col 14</span>
-              <span className="text-brand-cyan">Monaco 0.50</span>
+              <span className="text-brand-cyan">Mythic-Editor</span>
             </div>
           </div>
         </div>

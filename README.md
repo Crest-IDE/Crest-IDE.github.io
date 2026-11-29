@@ -10,7 +10,7 @@ The official landing page and web portal for [**Crest-IDE**](https://github.com/
 
 **Crest-Editor** brings desktop-grade developer workflows to Android devices without compromises:
 
-- **Monaco Editor Engine:** VS Code-like coding experience, touch-optimized for mobile screens.
+- **Mythic-Editor Engine:** A modern, touch-optimized coding experience for mobile screens.
 - **Native UI:** Built with Jetpack Compose & Material 3 for fluid, responsive mobile performance.
 - **Linux Sandbox:** Built-in Linux environment and terminal for real shells, compilers, and dev runtimes.
 - **Modern Workflow:** Multi-tab editing, file management, and developer shortcuts right in your pocket.
