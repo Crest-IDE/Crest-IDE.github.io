@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Download from './components/Download';
 import CrestLogo from './components/CrestLogo';
 
 export default function App() {
@@ -9,6 +10,7 @@ export default function App() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <Download />
       </main>
       
       {/* Simple MVP Footer */}
