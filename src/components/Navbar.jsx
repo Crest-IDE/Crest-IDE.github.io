@@ -8,7 +8,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
         {/* Logo & Tag */}
         <div className="flex items-center gap-3">
-          <a href="#" className="flex items-center gap-2.5 group">
+          <a href="/" className="flex items-center gap-2.5 group">
             <CrestLogo className="w-8 h-8" withGlow={true} />
             <span className="font-bold tracking-tight text-base text-white group-hover:text-slate-100 transition">
               Crest IDE<span className="text-brand-cyan">.</span>
@@ -23,10 +23,10 @@ export default function Navbar() {
 
         {/* Center Nav Links */}
         <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-400">
-          <a href="#features" className="hover:text-slate-100 transition-colors">Features</a>
-          <a href="#editor" className="hover:text-slate-100 transition-colors">Editor Engine</a>
-          <a href="#sandbox" className="hover:text-slate-100 transition-colors">Xt_Loader</a>
-          <a href="#ecosystem" className="hover:text-slate-100 transition-colors">Ecosystem</a>
+          <a href="/#features" className="hover:text-slate-100 transition-colors">Features</a>
+          <a href="/#editor" className="hover:text-slate-100 transition-colors">Editor Engine</a>
+          <a href="/#sandbox" className="hover:text-slate-100 transition-colors">Xt_Loader</a>
+          <a href="/#ecosystem" className="hover:text-slate-100 transition-colors">Ecosystem</a>
         </nav>
 
         {/* Right CTA / GitHub */}
@@ -42,7 +42,7 @@ export default function Navbar() {
           </a>
 
           <a
-            href="#download"
+            href="/download/"
             className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-md bg-slate-100 hover:bg-white text-slate-950 transition-all shadow-sm hover:shadow-brand-cyan/10 active:scale-95"
           >
             <Download className="w-3.5 h-3.5" />

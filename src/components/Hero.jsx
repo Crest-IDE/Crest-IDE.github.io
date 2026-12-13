@@ -57,7 +57,7 @@ export default function Hero() {
         {/* CTAs */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
           <a
-            href="#download"
+            href="/download/"
             className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white text-slate-950 font-semibold text-sm hover:bg-slate-100 transition shadow-lg shadow-white/5 active:scale-95"
           >
             <Download className="w-4 h-4" />

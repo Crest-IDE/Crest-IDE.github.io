@@ -9,8 +9,7 @@ export default function App() {
     <div className="min-h-screen bg-canvas text-slate-100 flex flex-col selection:bg-brand-cyan/20 selection:text-brand-cyan">
       <Navbar />
       <main className="flex-1">
-        <Hero />
-        <Download />
+        {/^\/download\/?$/.test(window.location.pathname) ? <Download /> : <Hero />}
       </main>
       
       {/* Simple MVP Footer */}

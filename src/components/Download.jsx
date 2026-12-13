@@ -35,7 +35,7 @@ export default function Download() {
     <section id="download" aria-labelledby="download-title" className="scroll-mt-20 border-t border-panel-border/60 px-4 sm:px-6 py-16 md:py-24">
       <div className="max-w-5xl mx-auto rounded-2xl border border-panel-border bg-panel/60 p-6 sm:p-10">
         <p className="text-brand-cyan text-xs font-mono mb-5">CREST IDE FOR ANDROID</p>
-        <h2 id="download-title" className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Your next project starts here.</h2>
+        <h1 id="download-title" className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Download Crest IDE.</h1>
         <p className="mt-4 text-slate-400 max-w-xl leading-relaxed">Download the Android APK from our official GitHub releases and take your workspace with you.</p>
         <p role="status" className="mt-6 text-sm text-slate-400"><span className="text-slate-200 font-mono">{release.tag_name}</span> · {status}</p>
         <div className="mt-5 flex flex-col items-start gap-4">
