@@ -25,7 +25,7 @@ export default function Navbar() {
         <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-400">
           <a href="#features" className="hover:text-slate-100 transition-colors">Features</a>
           <a href="#editor" className="hover:text-slate-100 transition-colors">Editor Engine</a>
-          <a href="#sandbox" className="hover:text-slate-100 transition-colors">Linux Sandbox</a>
+          <a href="#sandbox" className="hover:text-slate-100 transition-colors">Xt_Loader</a>
           <a href="#ecosystem" className="hover:text-slate-100 transition-colors">Ecosystem</a>
         </nav>
 

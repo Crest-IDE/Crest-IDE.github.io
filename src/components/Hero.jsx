@@ -47,8 +47,12 @@ export default function Hero() {
           High-performance mobile development without compromises. Powered by{' '}
           <span className="text-slate-200 font-medium">Mythic-Editor</span>, native{' '}
           <span className="text-slate-200 font-medium">Jetpack Compose</span>, and a built-in{' '}
-          <span className="text-slate-200 font-medium">PRoot Linux sandbox</span>.
+          <span className="text-slate-200 font-medium">Xt_Loader Linux environment</span>.
         </p>
+        <div id="sandbox" className="scroll-mt-20 mt-6 max-w-2xl text-sm text-slate-400 leading-relaxed">
+          <p>Xt_Loader is a ptrace-free chroot and bind-mount emulation engine for Android AArch64. It runs guest Linux programs without root, using in-process seccomp traps and a custom ELF loader. The engine targets Android 10+; run <code>xt_loader --probe</code> to check device compatibility.</p>
+          <a href="https://github.com/Crest-IDE/Xt-Loader" target="_blank" rel="noreferrer" className="inline-block mt-3 text-brand-cyan hover:underline">Explore Xt_Loader and usage docs ↗</a>
+        </div>
 
         {/* CTAs */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
@@ -80,7 +84,7 @@ export default function Hero() {
           </div>
           <div className="flex items-center gap-2">
             <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Integrated Linux Environment</span>
+            <span>Xt_Loader Linux Environment</span>
           </div>
           <div className="flex items-center gap-2">
             <Shield className="w-3.5 h-3.5 text-emerald-400" />
@@ -88,7 +92,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Mock Window Preview */}
+        {/* Illustrative editor preview; bridge APIs below are conceptual. */}
+        <p className="mt-8 text-xs text-slate-500">Illustrative editor preview · conceptual integration code</p>
         <div className="mt-12 w-full max-w-5xl rounded-xl border border-panel-border/80 bg-panel/90 shadow-2xl shadow-black/80 overflow-hidden text-left">
           {/* Window Title Bar */}
           <div className="px-4 py-2.5 bg-canvas/60 border-b border-panel-border/60 flex items-center justify-between text-xs">
@@ -121,7 +126,7 @@ export default function Hero() {
                   {'\n'}
                   <span className="text-purple-400">class</span> <span className="text-yellow-300">CrestEngine</span>(context: Context) : <span className="text-emerald-300">MobileIDE</span> {'{'}{'\n'}
                   {'    '}<span className="text-purple-400">val</span> mythic = <span className="text-blue-400">MythicEditorBridge</span>(touchOptimized = <span className="text-rose-400">true</span>) {'\n'}
-                  {'    '}<span className="text-purple-400">val</span> linuxRootfs = <span className="text-blue-400">PRootEnvironment</span>.initialize(){'\n'}
+                  {'    '}<span className="text-purple-400">val</span> linuxRootfs = <span className="text-blue-400">XtLoaderEnvironment</span>.initialize(){'\n'}
                   {'\n'}
                   {'    '}<span className="text-purple-400">fun</span> <span className="text-blue-400">launchTerminalSession</span>(): <span className="text-emerald-300">TerminalFlow</span> {'{'}{'\n'}
                   {'        '}<span className="text-slate-500">// Native PTY bridge with GPU accelerated rendering</span>{'\n'}
@@ -137,7 +142,7 @@ export default function Hero() {
           <div className="px-4 py-1.5 bg-panel-border/30 border-t border-panel-border/50 flex items-center justify-between text-[11px] font-mono text-slate-400">
             <div className="flex items-center gap-3">
               <span className="text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PRoot: active
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Xt_Loader: active
               </span>
               <span className="hidden sm:inline">arch: aarch64</span>
             </div>
