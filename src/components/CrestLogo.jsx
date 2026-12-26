@@ -1,16 +1,12 @@
-import React from 'react';
 import crestLogoTransparent from '../assets/Crest-Editor-logo-transparent.png';
 
-export default function CrestLogo({ className = "w-8 h-8", withGlow = true }) {
+export default function CrestLogo({ className = "w-8 h-8" }) {
   return (
     <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
-      {withGlow && (
-        <div className="absolute inset-0 bg-brand-cyan/25 blur-md rounded-full pointer-events-none scale-110"></div>
-      )}
       <img
         src={crestLogoTransparent}
         alt="Crest Editor Logo"
-        className="w-full h-full object-contain relative z-10 transition-transform duration-300 group-hover:scale-105"
+        className="w-full h-full object-contain"
       />
     </div>
   );
