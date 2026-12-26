@@ -4,16 +4,6 @@ export default function Hero() {
   return (
     <section className="relative pt-12 pb-20 md:pt-20 md:pb-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-        {/* Release note */}
-        <a
-          href="https://github.com/Crest-IDE/Crest-IDE"
-          target="_blank"
-          rel="noreferrer"
-          className="text-xs font-mono text-slate-400 hover:text-slate-200 transition-colors mb-8"
-        >
-          Crest IDE v0.1-alpha is now live
-        </a>
-
         {/* Hero Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl leading-[1.08]">
           The desktop-grade IDE,{' '}
@@ -27,10 +17,6 @@ export default function Hero() {
           <span className="text-slate-200 font-medium">Jetpack Compose</span>, and a built-in{' '}
           <span className="text-slate-200 font-medium">Xt_Loader Linux environment</span>.
         </p>
-        <div id="sandbox" className="scroll-mt-20 mt-6 max-w-2xl text-sm text-slate-400 leading-relaxed">
-          <p>Xt_Loader is a ptrace-free chroot and bind-mount emulation engine for Android AArch64. It runs guest Linux programs without root, using in-process seccomp traps and a custom ELF loader. The engine targets Android 10+; run <code>xt_loader --probe</code> to check device compatibility.</p>
-          <a href="https://github.com/Crest-IDE/Xt-Loader" target="_blank" rel="noreferrer" className="inline-block mt-3 text-brand hover:underline">Explore Xt_Loader and usage docs ↗</a>
-        </div>
 
         {/* CTAs */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
