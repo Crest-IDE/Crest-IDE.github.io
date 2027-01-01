@@ -3,47 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crest shared nav — demo</title>
+<title>Crest shared nav v1 — demo</title>
+<link rel="stylesheet" href="nav.css">
 <style>body{margin:0;background:#080b11;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}main{padding:3rem 1rem;max-width:60rem;margin:0 auto}code{background:#0c1017;border:1px solid #1b2434;border-radius:.375rem;padding:.2rem .4rem;font-size:.875em}</style>
 </head>
 <body>
 <main>
-  <h1>Shared navigation</h1>
-  <p>This page is a demo for the reusable component hosted at <code>/shared/nav.js</code>.</p>
+  <h1>Shared navigation v1.0.0</h1>
+  <p>Local demo for the vendored component in this directory. Serve the repo root
+  (for example <code>python3 -m http.server</code>) and open <code>/shared/demo.html</code>.</p>
   <h2>Try it</h2>
   <ul>
-    <li>Resize to mobile: the hamburger (three lines) opens a full-height drawer with overlay.</li>
-    <li>GitHub and brand links are real.</li>
-    <li>The <code>active</code> link is highlighted.</li>
+    <li>Resize below 48rem: the three-bar hamburger morphs to an X and opens the full-screen menu (18rem column, fade + rise).</li>
+    <li>Click the dimmed backdrop, press Escape, or click a link to close. Escape returns focus to the hamburger.</li>
+    <li>Background content is inert while open and the page does not scroll.</li>
+    <li>On desktop, “Developers” is a hover/click dropdown (chevron turns, panel slides 8px).</li>
   </ul>
-  <h2>Usage</h2>
-  <pre>&lt;script src="https://cdn.jsdelivr.net/gh/Crest-IDE/crest-ide.github.io@main/shared/nav.js"&gt;&lt;/script&gt;
-&lt;script&gt;
-  window.CrestNavConfig = {
-    brand: 'Crest IDE',
-    tag: 'Registry',
-    links: [
-      { label: 'Home', href: '/' },
-      { label: 'Download', href: '/download/' },
-    ],
-    github: 'https://github.com/Crest-IDE',
-    active: '/',
-  };
-&lt;/script&gt;</pre>
 </main>
-
-<script src="https://cdn.jsdelivr.net/gh/Crest-IDE/crest-ide.github.io@main/shared/nav.js"></script>
+<script src="nav.js"></script>
 <script>
   window.CrestNavConfig = {
     brand: 'Crest IDE',
-    tag: 'Registry',
+    tag: 'Demo',
+    homeHref: 'https://crest-ide.github.io/',
     links: [
-      { label: 'Home', href: '/' },
-      { label: 'Download', href: '/download/' },
-      { label: 'Extensions', href: 'https://github.com/Crest-IDE/Crest-IDE/releases' },
+      { label: 'Home', href: 'https://crest-ide.github.io/' },
+      { label: 'Download', href: 'https://crest-ide.github.io/download/' },
+      { label: 'Extensions', href: 'https://crest-ide.github.io/Extensions-Registry/' },
+      { label: 'Developers', children: [
+        { label: 'Cext CLI', href: 'https://cpm-registry-api-staging.saishnotfound.workers.dev/cli' },
+        { label: 'Submit an extension', href: 'https://github.com/Crest-IDE/Extensions-Registry/blob/main/CONTRIBUTING.md' },
+      ]},
     ],
     github: 'https://github.com/Crest-IDE',
-    active: '/',
+    cta: { label: 'Get APK', href: 'https://crest-ide.github.io/download/' },
+    active: 'https://crest-ide.github.io/',
   };
 </script>
 </body>

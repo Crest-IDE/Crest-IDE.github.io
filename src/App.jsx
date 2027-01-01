@@ -1,14 +1,37 @@
-import Navbar from './components/Navbar';
+import { useEffect } from 'react';
 import Hero from './components/Hero';
 import Download from './components/Download';
 import CrestLogo from './components/CrestLogo';
 
+const isDownloadPage = /^\/download\/?$/.test(window.location.pathname);
+
 export default function App() {
+  useEffect(() => {
+    // Shared Crest navigation (shared/nav.js, bundled by Vite): rendered
+    // outside the React root as a sticky header + mobile screen, identical
+    // to the vendored copies on the Extensions site and Worker /cli page.
+    if (window.CrestNav && !document.querySelector('.cn-nav')) {
+      window.CrestNav.mount({
+        brand: 'Crest IDE',
+        tag: 'Android 8.0+',
+        homeHref: '/',
+        links: [
+          { label: 'Home', href: '/' },
+          { label: 'Download', href: '/download/' },
+          { label: 'Extensions', href: 'https://crest-ide.github.io/Extensions-Registry/' },
+          { label: 'Cext CLI', href: 'https://cpm-registry-api-staging.saishnotfound.workers.dev/cli' },
+        ],
+        github: 'https://github.com/Crest-IDE/Crest-IDE',
+        cta: isDownloadPage ? { label: 'Get APK', href: '/download/' } : null,
+        active: isDownloadPage ? '/download/' : '/',
+      });
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-canvas text-slate-100 flex flex-col selection:bg-brand/20 selection:text-brand">
-      <Navbar />
       <main className="flex-1">
-        {/^\/download\/?$/.test(window.location.pathname) ? <Download /> : <Hero />}
+        {isDownloadPage ? <Download /> : <Hero />}
       </main>
 
       {/* Footer */}
@@ -22,7 +45,7 @@ export default function App() {
             <a href="https://github.com/Crest-IDE" target="_blank" rel="noreferrer" className="hover:text-slate-200 transition-colors">
               GitHub
             </a>
-            <a href="https://github.com/Crest-IDE/Crest-Editor/blob/main/LICENSE" target="_blank" rel="noreferrer" className="hover:text-slate-200 transition-colors">
+            <a href="https://github.com/Crest-IDE/Crest-IDE/blob/main/LICENSE" target="_blank" rel="noreferrer" className="hover:text-slate-200 transition-colors">
               License (GPL-3.0)
             </a>
           </div>

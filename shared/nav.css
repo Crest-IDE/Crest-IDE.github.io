@@ -1,4 +1,11 @@
-/* Crest shared navigation — Crest IDE design tokens */
+/* Crest shared navigation — v1.0.0
+   Canonical source: Crest-IDE/Crest-IDE.github.io/shared/nav.css
+   Vendored snapshots: Extensions-Registry site/assets/nav.css,
+   Registry-Staging CLI_PAGE inline <style>.
+   Motion mechanics mirror VitePress 2.0.0-alpha.21 default theme
+   (VPNavBarHamburger / VPNavScreen / VPFlyout) with Lucide's
+   docs/.vitepress/theme/style.css deltas (flyout slide, chevron turn,
+   underline), re-tokenized to the canonical Crest design system. */
 :root {
   --cn-canvas: #080b11;
   --cn-canvas-subtle: #0c1017;
@@ -10,90 +17,200 @@
   --cn-text: #f1f5f9;
   --cn-muted: #94a3b8;
   --cn-muted-strong: #e2e8f0;
+  --cn-nav-height: 3.5rem;
+  --cn-nav-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --cn-nav-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 }
-.cn-nav, .cn-nav * { box-sizing: border-box; }
+.cn-nav, .cn-nav *, .cn-screen, .cn-screen * { box-sizing: border-box; }
+
+/* ---------- Desktop bar ---------- */
 .cn-nav {
   position: sticky; top: 0; z-index: 50; width: 100%;
   background: var(--cn-canvas); border-bottom: 1px solid var(--cn-border);
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--cn-nav-font); -webkit-font-smoothing: antialiased;
 }
 .cn-nav-inner {
-  max-width: 80rem; margin: 0 auto; padding: 0 1rem; height: 3.5rem;
+  max-width: 80rem; margin: 0 auto; padding: 0 1rem; height: var(--cn-nav-height);
   display: flex; align-items: center; gap: .75rem;
 }
 .cn-brand {
-  display: inline-flex; align-items: center; gap: .625rem; text-decoration: none;
-  color: #fff; font-weight: 700; letter-spacing: -.01em; font-size: 1rem;
+  display: inline-flex; align-items: center; gap: .625rem; text-decoration: none; flex: none;
+  color: #fff; font-weight: 700; letter-spacing: -.01em; font-size: 1rem; white-space: nowrap;
 }
 .cn-brand:hover { color: #fff; }
 .cn-brand em { font-style: normal; color: var(--cn-brand); }
+.cn-logo { width: 2rem; height: 2rem; flex: none; }
 .cn-tag {
   display: none; align-items: center; gap: .375rem; padding: .125rem .5rem;
   border: 1px solid var(--cn-border); border-radius: .25rem; background: var(--cn-panel);
-  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 11px; color: var(--cn-brand);
+  font-family: var(--cn-nav-mono); font-size: 11px; color: var(--cn-brand); white-space: nowrap;
 }
-.cn-tag .dot { width: .375rem; height: .375rem; border-radius: 9999px; background: var(--cn-brand); }
+.cn-tag .cn-tag-dot { width: .375rem; height: .375rem; border-radius: 9999px; background: var(--cn-brand); }
 .cn-spacer { flex: 1; }
-.cn-links { display: none; align-items: center; gap: 1.5rem; }
-.cn-links a {
-  font-size: .75rem; font-weight: 500; color: var(--cn-muted); text-decoration: none;
-  transition: color .15s;
+.cn-links { display: none; }
+.cn-nav-link {
+  position: relative; display: inline-flex; align-items: center; min-height: var(--cn-nav-height);
+  padding: 0 .75rem; font-size: .875rem; font-weight: 500; line-height: 1.5; white-space: nowrap;
+  color: var(--cn-text); text-decoration: none; transition: color .25s, opacity .25s;
 }
-.cn-links a:hover { color: var(--cn-muted-strong); }
-.cn-links a.active { color: #fff; }
+.cn-nav-link svg, .cn-screen-link svg { width: 1rem; height: 1rem; flex: none; }
+.cn-nav-link:hover, .cn-nav-link.active { color: var(--cn-brand-strong); }
+.cn-nav-link:not(.active):hover { color: var(--cn-text); opacity: .8; }
+.cn-nav-link::before, .cn-flyout-btn::before {
+  content: ""; position: absolute; right: 12px; bottom: 16px; left: 12px; height: 2px;
+  border-radius: 2px; background-color: var(--cn-brand); transform: scaleX(0);
+  transform-origin: var(--underline-origin, right);
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+}
+.cn-nav-link:hover::before, .cn-nav-link:focus-visible::before, .cn-nav-link.active::before,
+.cn-flyout:hover .cn-flyout-btn::before,
+.cn-flyout-btn[aria-expanded="true"]::before,
+.cn-flyout.active .cn-flyout-btn::before {
+  transform: scaleX(1); transform-origin: var(--underline-origin, left);
+}
 .cn-gh {
   display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 500;
   color: var(--cn-muted); text-decoration: none; padding: .5rem .75rem; border-radius: .375rem;
-  border: 1px solid transparent; transition: all .15s;
+  border: 1px solid transparent; transition: color .15s, background-color .15s, border-color .15s;
 }
 .cn-gh:hover { color: #fff; background: var(--cn-panel); border-color: var(--cn-border); }
 .cn-gh svg { width: 1rem; height: 1rem; }
-.cn-menu-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 2.5rem; height: 2.5rem; border-radius: .5rem; border: 1px solid var(--cn-border);
-  background: var(--cn-panel); color: var(--cn-muted-strong); cursor: pointer;
-  transition: background .15s, border-color .15s;
+.cn-cta {
+  display: inline-flex; align-items: center; gap: .375rem; flex: none; white-space: nowrap;
+  font-size: .75rem; font-weight: 600;
+  color: #020617; background: #f1f5f9; text-decoration: none; padding: .5rem .75rem;
+  border-radius: .375rem; border: 1px solid transparent; transition: background-color .15s;
 }
-.cn-menu-btn:hover { background: var(--cn-panel-hover); border-color: #475569; }
-.cn-menu-btn svg { width: 1.25rem; height: 1.25rem; }
-.cn-drawer {
-  position: fixed; inset: 0; z-index: 60; display: none;
+.cn-cta:hover { background: #fff; }
+.cn-cta svg { width: 1rem; height: 1rem; }
+
+/* Desktop flyout dropdown (upstream VPFlyout + Lucide slide/chevron deltas) */
+.cn-flyout { position: relative; display: inline-flex; }
+.cn-flyout-btn {
+  position: relative; display: flex; align-items: center; padding: 0 .75rem; white-space: nowrap;
+  height: var(--cn-nav-height); color: var(--cn-text); font-size: .875rem; font-weight: 500;
+  font-family: inherit; background: none; border: 0; cursor: pointer; transition: color .5s, opacity .25s;
 }
-.cn-drawer.open { display: block; }
-.cn-drawer-overlay {
-  position: absolute; inset: 0; background: rgba(8,11,17,.7); backdrop-filter: blur(2px);
+.cn-flyout:hover .cn-flyout-btn, .cn-flyout-btn[aria-expanded="true"] { color: var(--cn-brand-strong); }
+.cn-flyout:hover { color: var(--cn-brand-strong); transition: color .25s; }
+.cn-chevron { display: inline-flex; margin-inline-start: .25rem; transform: rotate(90deg); transition: transform .35s cubic-bezier(.4, 0, .2, 1); }
+.cn-flyout:hover .cn-chevron, .cn-flyout-btn[aria-expanded="true"] .cn-chevron { transform: rotate(-90deg); }
+.cn-chevron svg { width: .875rem; height: .875rem; }
+.cn-flyout-menu {
+  position: absolute; top: calc(var(--cn-nav-height) / 2 + 1.25rem); inset-inline-end: 0;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .1s, visibility .1s, transform .1s;
 }
-.cn-drawer-panel {
-  position: absolute; top: 0; right: 0; width: 80%; max-width: 20rem; height: 100%;
-  background: var(--cn-canvas-subtle); border-left: 1px solid var(--cn-border);
-  padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;
+.cn-flyout:hover .cn-flyout-menu, .cn-flyout-btn[aria-expanded="true"] + .cn-flyout-menu {
+  opacity: 1; visibility: visible; transform: translateY(0);
+  transition: opacity .25s, visibility .25s, transform .25s;
 }
-.cn-drawer-head {
-  display: flex; align-items: center; justify-content: space-between;
+.cn-menu-panel {
+  min-width: 13rem; padding: .375rem; border: 1px solid var(--cn-border); border-radius: .75rem;
+  background: var(--cn-panel); box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
 }
-.cn-drawer-close {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 2.5rem; height: 2.5rem; border-radius: .5rem; border: 1px solid var(--cn-border);
-  background: var(--cn-panel); color: var(--cn-muted-strong); cursor: pointer;
+.cn-menu-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .5rem .75rem; border-radius: .375rem; font-size: .875rem; font-weight: 500;
+  line-height: 2.2857143; color: var(--cn-text); text-decoration: none; white-space: nowrap;
+  transition: background-color .25s, color .25s;
 }
-.cn-drawer-close svg { width: 1.25rem; height: 1.25rem; }
-.cn-drawer-links { display: flex; flex-direction: column; gap: .25rem; }
-.cn-drawer-links a {
-  padding: .75rem 1rem; border-radius: .5rem; color: var(--cn-muted-strong);
-  text-decoration: none; font-size: .9375rem; font-weight: 500;
-  transition: background .15s;
+.cn-menu-link:hover { color: var(--cn-brand-strong); background-color: var(--cn-panel-hover); }
+.cn-menu-link.active { color: var(--cn-brand-strong); }
+.cn-menu-link svg { width: .875rem; height: .875rem; opacity: .6; }
+
+/* ---------- Hamburger (exact upstream VPNavBarHamburger mechanics) ---------- */
+.cn-hamburger {
+  display: flex; justify-content: center; align-items: center; flex: none;
+  width: 3rem; height: var(--cn-nav-height);
+  background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
 }
-.cn-drawer-links a:hover { background: var(--cn-panel); color: #fff; }
-.cn-drawer-links a.active { background: var(--cn-panel); color: var(--cn-brand-strong); }
-.cn-drawer-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--cn-border); }
-@media (min-width: 768px) {
+.cn-hamburger .container {
+  position: relative; width: 1rem; height: .875rem; overflow: hidden;
+  scale: var(--cn-direction-multiplier, 1) 1;
+}
+.cn-hamburger .container > span { border-radius: 2px; }
+.cn-hamburger:hover .top    { top: 0; transform: translateX(.25rem); }
+.cn-hamburger:hover .middle { top: .375rem; transform: translateX(0); }
+.cn-hamburger:hover .bottom { top: .75rem; transform: translateX(.5rem); }
+.cn-hamburger.active .top    { top: .375rem; transform: translateX(0) rotate(225deg); }
+.cn-hamburger.active .middle { top: .375rem; transform: translateX(1rem); }
+.cn-hamburger.active .bottom { top: .375rem; transform: translateX(0) rotate(135deg); }
+.cn-hamburger.active:hover .top,
+.cn-hamburger.active:hover .middle,
+.cn-hamburger.active:hover .bottom {
+  background-color: var(--cn-muted-strong);
+  transition: top .25s, background-color .25s, transform .25s;
+}
+.cn-hamburger .top, .cn-hamburger .middle, .cn-hamburger .bottom {
+  position: absolute; inset-inline-start: 0; width: 1rem; height: .125rem;
+  background-color: var(--cn-text);
+  transition: top .25s, background-color .5s, transform .25s;
+}
+.cn-hamburger .top    { top: 0; transform: translateX(0); }
+.cn-hamburger .middle { top: .375rem; transform: translateX(.5rem); }
+.cn-hamburger .bottom { top: .75rem; transform: translateX(.25rem); }
+
+/* ---------- Mobile screen (exact upstream VPNavScreen fade mechanics) ---------- */
+.cn-screen {
+  position: fixed; inset: 0; z-index: 40; width: 100%;
+  padding: calc(var(--cn-nav-height) + 1px) 2rem 0;
+  background-color: var(--cn-canvas);
+  overflow-y: auto; overscroll-behavior: contain;
+  font-family: var(--cn-nav-font); -webkit-font-smoothing: antialiased;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s, visibility 0s .25s;
+}
+.cn-screen.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .25s, visibility 0s; }
+.cn-screen-container {
+  margin: 0 auto; padding: 1.5rem 0 6rem; max-width: 18rem;
+  transform: translateY(-.5rem); transition: transform .25s ease;
+}
+.cn-screen.open .cn-screen-container { transform: translateY(0); }
+.cn-screen-menu { display: block; }
+.cn-screen-link {
+  display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid var(--cn-border);
+  padding: .75rem 0 .6875rem; line-height: 1.7142857;
+  font-size: .875rem; font-weight: 500; color: var(--cn-text); text-decoration: none;
+  transition: border-color .25s, color .25s;
+}
+.cn-screen-link:hover, .cn-screen-link.active { color: var(--cn-brand-strong); }
+.cn-acc { border-bottom: 1px solid var(--cn-border); transition: border-color .5s; }
+.cn-acc.open { padding-bottom: .625rem; }
+.cn-acc-btn {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-block: .75rem .6875rem; padding-inline: 0 .25rem; width: 100%;
+  line-height: 1.7142857; font-size: .875rem; font-weight: 500; font-family: inherit;
+  color: var(--cn-text); background: none; border: 0; cursor: pointer; transition: color .25s;
+}
+.cn-acc-btn:hover, .cn-acc.active .cn-acc-btn { color: var(--cn-brand-strong); }
+.cn-acc.open .cn-acc-btn { padding-bottom: .375rem; color: var(--cn-brand-strong); }
+.cn-acc-icon { display: inline-flex; transition: transform .25s; }
+.cn-acc.open .cn-acc-icon { transform: rotate(45deg); }
+.cn-acc-icon svg { width: 1rem; height: 1rem; }
+.cn-acc-items { list-style: none; margin: 0; padding: 0; }
+.cn-acc-items .cn-screen-link { margin-inline-start: .75rem; border-bottom: 0; padding-block: .375rem; font-weight: 400; }
+.cn-acc-items .cn-screen-link:hover { background-color: transparent; }
+.cn-screen-foot { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--cn-border); }
+.cn-screen-foot .cn-gh, .cn-screen-foot .cn-cta { font-size: .875rem; padding: .625rem .875rem; }
+
+/* Below the desktop bar, GitHub lives in the screen footer — keeping it
+   out of the mobile bar prevents brand/CTA/hamburger crowding at 360px. */
+@media (max-width: 47.999rem) {
+  .cn-nav .cn-gh { display: none; }
+}
+@media (min-width: 48rem) {
   .cn-tag { display: inline-flex; }
-  .cn-links { display: flex; }
-  .cn-menu-btn { display: none; }
+  .cn-links { display: flex; align-items: center; flex-grow: 1; justify-content: flex-end; min-width: 0; }
+  .cn-hamburger { display: none; }
+  .cn-screen { display: none; }
   .cn-nav-inner { padding: 0 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cn-drawer, .cn-drawer-overlay { transition: none; }
+  .cn-nav *, .cn-nav *::before, .cn-nav *::after,
+  .cn-screen *, .cn-screen *::before, .cn-screen *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+  }
 }
-:focus-visible { outline: 2px solid var(--cn-brand); outline-offset: 2px; }
+.cn-nav :focus-visible, .cn-screen :focus-visible { outline: 2px solid var(--cn-brand); outline-offset: 2px; }
