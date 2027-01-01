@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crest shared nav — demo</title>
+<style>body{margin:0;background:#080b11;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}main{padding:3rem 1rem;max-width:60rem;margin:0 auto}code{background:#0c1017;border:1px solid #1b2434;border-radius:.375rem;padding:.2rem .4rem;font-size:.875em}</style>
+</head>
+<body>
+<main>
+  <h1>Shared navigation</h1>
+  <p>This page is a demo for the reusable component hosted at <code>/shared/nav.js</code>.</p>
+  <h2>Try it</h2>
+  <ul>
+    <li>Resize to mobile: the hamburger (three lines) opens a full-height drawer with overlay.</li>
+    <li>GitHub and brand links are real.</li>
+    <li>The <code>active</code> link is highlighted.</li>
+  </ul>
+  <h2>Usage</h2>
+  <pre>&lt;script src="https://cdn.jsdelivr.net/gh/Crest-IDE/crest-ide.github.io@main/shared/nav.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.CrestNavConfig = {
+    brand: 'Crest IDE',
+    tag: 'Registry',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'Download', href: '/download/' },
+    ],
+    github: 'https://github.com/Crest-IDE',
+    active: '/',
+  };
+&lt;/script&gt;</pre>
+</main>
+
+<script src="https://cdn.jsdelivr.net/gh/Crest-IDE/crest-ide.github.io@main/shared/nav.js"></script>
+<script>
+  window.CrestNavConfig = {
+    brand: 'Crest IDE',
+    tag: 'Registry',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'Download', href: '/download/' },
+      { label: 'Extensions', href: 'https://github.com/Crest-IDE/Crest-IDE/releases' },
+    ],
+    github: 'https://github.com/Crest-IDE',
+    active: '/',
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* Crest shared navigation — Crest IDE design tokens */
+:root {
+  --cn-canvas: #080b11;
+  --cn-canvas-subtle: #0c1017;
+  --cn-panel: #0f1420;
+  --cn-panel-hover: #141c2c;
+  --cn-border: #1b2434;
+  --cn-brand: #4f9aaa;
+  --cn-brand-strong: #6db8c8;
+  --cn-text: #f1f5f9;
+  --cn-muted: #94a3b8;
+  --cn-muted-strong: #e2e8f0;
+}
+.cn-nav, .cn-nav * { box-sizing: border-box; }
+.cn-nav {
+  position: sticky; top: 0; z-index: 50; width: 100%;
+  background: var(--cn-canvas); border-bottom: 1px solid var(--cn-border);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.cn-nav-inner {
+  max-width: 80rem; margin: 0 auto; padding: 0 1rem; height: 3.5rem;
+  display: flex; align-items: center; gap: .75rem;
+}
+.cn-brand {
+  display: inline-flex; align-items: center; gap: .625rem; text-decoration: none;
+  color: #fff; font-weight: 700; letter-spacing: -.01em; font-size: 1rem;
+}
+.cn-brand:hover { color: #fff; }
+.cn-brand em { font-style: normal; color: var(--cn-brand); }
+.cn-tag {
+  display: none; align-items: center; gap: .375rem; padding: .125rem .5rem;
+  border: 1px solid var(--cn-border); border-radius: .25rem; background: var(--cn-panel);
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 11px; color: var(--cn-brand);
+}
+.cn-tag .dot { width: .375rem; height: .375rem; border-radius: 9999px; background: var(--cn-brand); }
+.cn-spacer { flex: 1; }
+.cn-links { display: none; align-items: center; gap: 1.5rem; }
+.cn-links a {
+  font-size: .75rem; font-weight: 500; color: var(--cn-muted); text-decoration: none;
+  transition: color .15s;
+}
+.cn-links a:hover { color: var(--cn-muted-strong); }
+.cn-links a.active { color: #fff; }
+.cn-gh {
+  display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 500;
+  color: var(--cn-muted); text-decoration: none; padding: .5rem .75rem; border-radius: .375rem;
+  border: 1px solid transparent; transition: all .15s;
+}
+.cn-gh:hover { color: #fff; background: var(--cn-panel); border-color: var(--cn-border); }
+.cn-gh svg { width: 1rem; height: 1rem; }
+.cn-menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: .5rem; border: 1px solid var(--cn-border);
+  background: var(--cn-panel); color: var(--cn-muted-strong); cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.cn-menu-btn:hover { background: var(--cn-panel-hover); border-color: #475569; }
+.cn-menu-btn svg { width: 1.25rem; height: 1.25rem; }
+.cn-drawer {
+  position: fixed; inset: 0; z-index: 60; display: none;
+}
+.cn-drawer.open { display: block; }
+.cn-drawer-overlay {
+  position: absolute; inset: 0; background: rgba(8,11,17,.7); backdrop-filter: blur(2px);
+}
+.cn-drawer-panel {
+  position: absolute; top: 0; right: 0; width: 80%; max-width: 20rem; height: 100%;
+  background: var(--cn-canvas-subtle); border-left: 1px solid var(--cn-border);
+  padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;
+}
+.cn-drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cn-drawer-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: .5rem; border: 1px solid var(--cn-border);
+  background: var(--cn-panel); color: var(--cn-muted-strong); cursor: pointer;
+}
+.cn-drawer-close svg { width: 1.25rem; height: 1.25rem; }
+.cn-drawer-links { display: flex; flex-direction: column; gap: .25rem; }
+.cn-drawer-links a {
+  padding: .75rem 1rem; border-radius: .5rem; color: var(--cn-muted-strong);
+  text-decoration: none; font-size: .9375rem; font-weight: 500;
+  transition: background .15s;
+}
+.cn-drawer-links a:hover { background: var(--cn-panel); color: #fff; }
+.cn-drawer-links a.active { background: var(--cn-panel); color: var(--cn-brand-strong); }
+.cn-drawer-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--cn-border); }
+@media (min-width: 768px) {
+  .cn-tag { display: inline-flex; }
+  .cn-links { display: flex; }
+  .cn-menu-btn { display: none; }
+  .cn-nav-inner { padding: 0 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-drawer, .cn-drawer-overlay { transition: none; }
+}
+:focus-visible { outline: 2px solid var(--cn-brand); outline-offset: 2px; }
